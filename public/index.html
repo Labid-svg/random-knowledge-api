@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Random Knowledge Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>Random Knowledge Hub</h1>
+      <p class="subtitle">
+        Powered by <code>https://random-knowledge-api.onrender.com</code>
+      </p>
+      <p class="api-status" id="apiStatus">Checking API status...</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Random Generator Card -->
+    <section class="card">
+      <h2>Random Generator</h2>
+      <div class="btn-group">
+        <button type="button" data-endpoint="/api/facts/random">Random Fact</button>
+        <button type="button" data-endpoint="/api/quotes/random">Random Quote</button>
+        <button type="button" data-endpoint="/api/jokes/random">Random Joke</button>
+        <button type="button" data-endpoint="/api/tips/random">Random Tip</button>
+      </div>
+      <div class="random-box" id="randomOutput">
+        Select a category above to load a random item.
+      </div>
+    </section>
+
+    <!-- Add New Fact Form -->
+    <section class="card">
+      <h2>Add a Fact (POST /api/facts)</h2>
+      <form id="addFactForm" class="fact-form">
+        <input
+          type="text"
+          id="factText"
+          placeholder="Write a new fact..."
+          required
+        />
+        <input
+          type="text"
+          id="factCategory"
+          placeholder="Category (optional, e.g. science)"
+        />
+        <button type="submit">Add Fact</button>
+      </form>
+      <p class="feedback" id="formFeedback"></p>
+      <p class="hint">
+        Note: Changes are stored in memory on the server and reset on restart.
+      </p>
+    </section>
+
+    <!-- All Facts Browser & Delete -->
+    <section class="card">
+      <div class="section-header">
+        <h2>All Facts</h2>
+        <button type="button" id="refreshFactsBtn">Refresh List</button>
+      </div>
+      <ul class="facts-list" id="factsList">
+        <li>Loading facts...</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

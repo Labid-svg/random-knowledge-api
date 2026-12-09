@@ -1,3 +1,4 @@
+const path = require("path");
 const express = require("express");
 const cors = require("cors");
 const knowledgeRoutes = require("./routes/knowledgeRoutes");
@@ -6,6 +7,9 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+
+// Serve the frontend website from /public when visiting /
+app.use(express.static(path.join(__dirname, "..", "public")));
 
 app.use((err, req, res, next) => {
   if (err instanceof SyntaxError && err.status === 400 && "body" in err) {
